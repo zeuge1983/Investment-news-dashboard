@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scope - Geopolitical & Financial News</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+      background-attachment: fixed;
+    }
+
+    .card-hover {
+      transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Loading spinner */
+    .spinner {
+      border: 4px solid rgba(0, 0, 0, 0.1);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border-left-color: #3b82f6;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body class="text-gray-900 flex flex-col min-h-screen">
+
+  <header class="bg-blue-900 text-white shadow-md py-6">
+    <div class="container mx-auto px-4 lg:px-8 max-w-7xl relative">
+      <h1 class="text-3xl font-bold tracking-tight">Scope</h1>
+      <p class="text-blue-200 mt-2 text-sm md:text-base">Real-time geopolitical & financial insights for market impact.
+      </p>
+    </div>
+  </header>
+
+  <main class="flex-grow container mx-auto px-4 lg:px-8 max-w-7xl py-8">
+
+    <div id="status-container" class="flex justify-center items-center py-12">
+      <!-- Loading state by default -->
+      <div id="loading" class="flex flex-col items-center">
+        <div class="spinner mb-4"></div>
+        <p class="text-gray-500 font-medium">Fetching latest news...</p>
+      </div>
+
+      <!-- Error state (hidden) -->
+      <div id="error" class="hidden flex-col items-center text-red-500 bg-red-50 p-6 rounded-lg max-w-md text-center">
+        <svg class="w-12 h-12 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+          </path>
+        </svg>
+        <p class="font-semibold text-lg">Failed to load news</p>
+        <p class="text-sm mt-1">Please try again later or check your connection.</p>
+      </div>
+
+      <!-- No results state (hidden) -->
+      <div id="no-results" class="hidden flex-col items-center text-gray-500 py-12">
+        <svg class="w-16 h-16 mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z">
+          </path>
+        </svg>
+        <p class="font-medium text-lg">No news found</p>
+        <p class="text-sm">We couldn't find recent articles matching our criteria.</p>
+      </div>
+    </div>
+
+    <!-- Grid Layout -->
+    <div id="news-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 hidden">
+      <!-- Cards injected here via JS -->
+    </div>
+
+    <!-- Pagination -->
+    <div id="pagination" class="hidden flex justify-center items-center mt-12 mb-4 space-x-4">
+      <button id="prev-btn"
+        class="px-5 py-2.5 rounded bg-white shadow-sm border border-gray-200 text-gray-700 font-medium hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+        Previous
+      </button>
+      <span id="page-indicator" class="text-gray-600 font-medium">
+        Page <span id="current-page">1</span> of <span id="total-pages">5</span>
+      </span>
+      <button id="next-btn"
+        class="px-5 py-2.5 rounded bg-blue-600 shadow-sm text-white font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+        Next
+      </button>
+    </div>
+
+  </main>
+
+  <footer class="bg-gray-800 text-gray-400 py-6 text-center text-sm">
+    <div class="container mx-auto px-4">
+      <p>&copy; <span id="year"></span> Scope Dashboard. Local Development Application.</p>
+      <p class="mt-1">News curated via public RSS feeds based on geopolitical and financial keywords.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
